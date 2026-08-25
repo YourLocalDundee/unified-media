@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 import { getMovieDetail, getTVDetail, getArcs } from '@/lib/media-server/tmdb'
 import { getItemsByTmdbIds } from '@/lib/media-server/library'
 import { getRequestByTmdb } from '@/lib/requests/monitor'
@@ -64,7 +64,7 @@ function CastCard({ name, character, profilePath }: { name: string; character: s
 }
 
 export default async function DiscoverDetailPage({ params }: PageProps) {
-  const session = await requireAuth()
+  const session = await getSession()
   // Next.js 15 — dynamic segment params are a Promise; must be awaited before use.
   const { mediaType, tmdbId: tmdbIdStr } = await params
 
@@ -85,13 +85,13 @@ export default async function DiscoverDetailPage({ params }: PageProps) {
   if (!detail) notFound()
 
   const libraryId = libraryMap[tmdbId] ?? null
-  const existingRequest = getRequestByTmdb(session.userId, tmdbId, mediaType as 'movie' | 'tv')
+  const existingRequest = getRequestByTmdb(session?.userId ?? null, tmdbId, mediaType as 'movie' | 'tv')
 
   const isMovie = mediaType === 'movie'
   const movie = isMovie ? (detail as Awaited<ReturnType<typeof getMovieDetail>>) : null
   const tv = !isMovie ? (detail as Awaited<ReturnType<typeof getTVDetail>>) : null
   // Admins get the per-season direct-grab control on the Seasons list.
-  const isAdmin = session.role === 'admin'
+  const isAdmin = session?.role === 'admin'
 
   // Arcs vs Seasons: default to Arcs when TMDB has story-arc grouping data, else plain Seasons —
   // an admin can override per-show (e.g. force Seasons for a show whose "arcs" read poorly).

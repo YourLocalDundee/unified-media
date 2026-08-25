@@ -24,7 +24,7 @@ import { getItemsByTmdbIds } from '@/lib/media-server/library'
 import { searchTMDB, getTrendingContent, getGenres, discoverTMDB } from '@/lib/media-server/tmdb'
 import type { DiscoverSort, DiscoverDir, TMDBSearchResult } from '@/lib/media-server/tmdb'
 import { getDb } from '@/lib/db/index'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 import { getUserRequests } from '@/lib/requests/monitor'
 import type { RequestStatus, RequestType } from '@/lib/requests/types'
 import DiscoverResults from './DiscoverResults'
@@ -354,7 +354,7 @@ async function fetchDiscover(f: FilterState): Promise<{ results: TMDBSearchResul
   )
 }
 
-async function DiscoverGrid({ f, userId }: { f: FilterState; userId: string }) {
+async function DiscoverGrid({ f, userId }: { f: FilterState; userId: string | null }) {
   const { results, totalPages, totalResults } = await fetchDiscover(f)
 
   // Batch TMDB-ID lookup against the local library to surface "In Library" / Watch.
@@ -481,7 +481,7 @@ function BrowseGridSkeleton() {
 // ---------------------------------------------------------------------------
 
 export default async function BrowsePage({ searchParams }: BrowsePageProps) {
-  const session = await requireAuth()
+  const session = await getSession()
   const params = await searchParams
 
   const itemType: ItemType = (['movies', 'shows', 'discover'].includes(params.type ?? '')
@@ -541,7 +541,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
         </div>
 
         <Suspense fallback={<BrowseGridSkeleton />}>
-          <DiscoverGrid f={f} userId={session.userId} />
+          <DiscoverGrid f={f} userId={session?.userId ?? null} />
         </Suspense>
       </div>
     </div>

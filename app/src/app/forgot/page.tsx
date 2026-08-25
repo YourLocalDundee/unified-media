@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
                 </p>
                 <p className="text-xs text-yellow-400 mt-2">No SMTP configured? Check Docker logs for the link.</p>
               </div>
-              <a href="/login" className="block text-sm text-primary hover:underline">&larr; Back to sign in</a>
+              <a href="/" className="block text-sm text-primary hover:underline">&larr; Back home</a>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -86,7 +86,7 @@ export default function ForgotPasswordPage() {
               </button>
 
               <p className="text-center text-sm text-muted-foreground">
-                <a href="/login" className="text-primary hover:underline">&larr; Back to sign in</a>
+                <a href="/" className="text-primary hover:underline">&larr; Back home</a>
               </p>
             </form>
           )}

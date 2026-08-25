@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 import { getTrendingContent } from '@/lib/media-server/tmdb'
 import type { TrendingCategory } from '@/lib/media-server/tmdb'
 
@@ -14,7 +13,6 @@ const VALID_CATEGORIES: TrendingCategory[] = [
 ]
 
 export async function GET(req: NextRequest) {
-  await requireAuth()
   try {
     const cat = (req.nextUrl.searchParams.get('category') ?? 'trending') as TrendingCategory
     const page = parseInt(req.nextUrl.searchParams.get('page') ?? '1', 10) || 1

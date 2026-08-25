@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Registers public/sw.js. Renders nothing; doesn't need auth context. */}
         <ServiceWorkerRegistration />
         <Providers>
-          {/* ConditionalLayout suppresses the app shell on auth pages (/login, /register, etc.) */}
+          {/* ConditionalLayout suppresses the app shell on auth pages (/register, /forgot, etc.) */}
           <ConditionalLayout>{children}</ConditionalLayout>
         </Providers>
       </body>

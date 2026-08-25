@@ -79,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // any in-flight renders don't flash the authenticated UI.
     await fetch('/api/auth/logout', { method: 'POST' })
     setUser(null)
-    router.push('/login')
+    router.push('/')
   }, [router])
 
   return (

@@ -1,12 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 import { searchItems, getItemsByType, getRecentlyAdded } from '@/lib/media-server/library'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  await requireAuth()
-
   const { searchParams } = req.nextUrl
   const q = searchParams.get('q') ?? ''
   const type = searchParams.get('type') ?? ''

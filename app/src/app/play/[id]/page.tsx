@@ -9,7 +9,7 @@ import { notFound, redirect } from 'next/navigation'
 import VideoPlayer from '@/components/media/VideoPlayer'
 import { getNativePlaybackData } from '@/lib/media-server/playback'
 import { getItemById } from '@/lib/media-server/library'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PlayPage({ params, searchParams }: Props) {
-  const session = await requireAuth()
+  const session = await getSession()
   const { id } = await params
   const sp = await searchParams
 
   let data
   try {
-    data = await getNativePlaybackData(id, session.userId)
+    data = await getNativePlaybackData(id, session?.userId ?? null)
   } catch {
     const item = getItemById(id)
     if (!item) notFound()
@@ -47,7 +47,7 @@ export default async function PlayPage({ params, searchParams }: Props) {
 
   return (
     <div className="fixed inset-0 bg-black">
-      <VideoPlayer {...data} initialJoinCode={sp.party} selfUserId={session.userId} />
+      <VideoPlayer {...data} initialJoinCode={sp.party} selfUserId={session?.userId} />
     </div>
   )
 }

@@ -12,7 +12,7 @@ import { getDb } from '@/lib/db/index'
 
 export async function getNativePlaybackData(
   id: string,
-  userId: string
+  userId: string | null
 ): Promise<PlaybackData> {
   const item = getItemById(id)
   if (!item || !item.file_path) {

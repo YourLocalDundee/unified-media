@@ -5,14 +5,12 @@
  * The main /search page uses searchTMDB server-side, not this route.
  */
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 import { searchTMDB } from '@/lib/media-server/tmdb'
 
 // Required because TMDB results change with every query; CDN caching would serve stale data
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: NextRequest) {
-  await requireAuth()
   const { searchParams } = req.nextUrl
   const q = searchParams.get('q')?.trim()
   if (!q) return NextResponse.json({ results: [], totalResults: 0, totalPages: 0, page: 1 })

@@ -127,7 +127,10 @@ export function getTotalCount(): { movies: number; episodes: number; series: num
 
 // --- Watch State ---
 
-export function getWatchState(userId: string, mediaId: string): WatchState | undefined {
+// userId is null for anonymous visitors (public browsing) — they simply have no
+// watch state, so it's handed straight to the `= ?` bind: no row can match a NULL
+// user_id, so this returns undefined rather than throwing.
+export function getWatchState(userId: string | null, mediaId: string): WatchState | undefined {
   const db = getDb()
   return db
     .prepare('SELECT * FROM media_watch_state WHERE user_id = ? AND media_id = ?')
@@ -227,7 +230,8 @@ export function recordWatchEvent(
   } catch { /* best-effort history logging — never disrupt playback */ }
 }
 
-export function getResumeItems(userId: string, limit = 12): MediaItem[] {
+export function getResumeItems(userId: string | null, limit = 12): MediaItem[] {
+  if (!userId) return []
   const db = getDb()
   return db
     .prepare(
@@ -248,7 +252,7 @@ export function getResumeItems(userId: string, limit = 12): MediaItem[] {
 // episode (most recently touched); otherwise the first UNWATCHED episode by
 // (season, episode); return undefined only when every episode is played, so the
 // caller's episodes[0] fallback means "rewatch from the start".
-export function getSeriesResumeEpisode(userId: string, seriesId: string): MediaItem | undefined {
+export function getSeriesResumeEpisode(userId: string | null, seriesId: string): MediaItem | undefined {
   const db = getDb()
 
   const inProgress = db

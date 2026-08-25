@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 import { getItemById } from '@/lib/media-server/library'
 import fs from 'fs'
 import { Readable } from 'stream'
@@ -27,8 +26,6 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  await requireAuth()
-
   const { id } = await params
   const item = getItemById(id)
   if (!item || !item.file_path) {

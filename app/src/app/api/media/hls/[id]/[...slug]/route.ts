@@ -22,7 +22,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs/promises'
 import { createReadStream } from 'fs'
 import { Readable } from 'stream'
-import { requireAuth } from '@/lib/dal'
 import { getItemById } from '@/lib/media-server/library'
 import { probeFile } from '@/lib/media-server/probe'
 import { selectAudioTrack } from '@/lib/media-server/codecs'
@@ -63,8 +62,6 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string; slug: string[] }> },
 ) {
-  await requireAuth()
-
   const { id, slug } = await params
 
   // Optional leading `aN` segment selects the audio-relative track; default 0.

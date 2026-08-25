@@ -24,7 +24,8 @@ export function getAllRequests(opts?: { status?: RequestStatus }): NativeRequest
 }
 
 // User-scoped: only returns requests belonging to the given userId.
-export function getUserRequests(userId: string, opts?: { status?: RequestStatus }): NativeRequestWithUser[] {
+export function getUserRequests(userId: string | null, opts?: { status?: RequestStatus }): NativeRequestWithUser[] {
+  if (!userId) return []
   const db = getDb()
   if (opts?.status) {
     return db.prepare(`${JOIN_USERS} WHERE r.user_id = ? AND r.status = ? ORDER BY r.created_at DESC`)
@@ -43,10 +44,11 @@ export function getRequestById(id: number): NativeRequestWithUser | undefined {
 // Scoped to (userId, tmdbId, mediaType) — a user can only have one active request per title.
 // Expired requests are excluded from uniqueness checks at the API layer so they can be re-requested.
 export function getRequestByTmdb(
-  userId: string,
+  userId: string | null,
   tmdbId: number,
   mediaType: RequestMediaType
 ): NativeRequest | undefined {
+  if (!userId) return undefined
   const db = getDb()
   return db.prepare(
     'SELECT * FROM media_requests WHERE user_id = ? AND tmdb_id = ? AND media_type = ?'

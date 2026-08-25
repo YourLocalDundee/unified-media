@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 import { getItemById } from '@/lib/media-server/library'
 import { getDb } from '@/lib/db/index'
 import type { MediaItem } from '@/lib/media-server/types'
@@ -10,7 +10,7 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await requireAuth()
+  const session = await getSession()
   const { id } = await params
 
   const current = getItemById(id)
@@ -37,7 +37,7 @@ export async function GET(
        LIMIT 1`
     )
     .get(
-      session.userId,
+      session?.userId ?? null,
       current.series_id,
       current.season_number ?? 0,
       current.season_number ?? 0,

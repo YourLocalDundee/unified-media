@@ -7,7 +7,7 @@ import type { MediaItem } from '@/lib/media-server/types'
 import { formatDuration } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
 import MediaCard from '@/components/media/MediaCard'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 import { getRequestByTmdb } from '@/lib/requests/monitor'
 import { RequestOptions } from '@/components/media/RequestOptions'
 import { SeasonEpisodeList } from '@/components/media/SeasonEpisodeList'
@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BrowseDetailPage({ params }: Props) {
-  const session = await requireAuth()
+  const session = await getSession()
+  const userId = session?.userId ?? null
   const { id } = await params
   const item: MediaItem | undefined = getItemById(id)
   if (!item) notFound()
@@ -41,14 +42,14 @@ export default async function BrowseDetailPage({ params }: Props) {
     ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}`
     : null
 
-  const watchState = getWatchState(session.userId, id)
+  const watchState = getWatchState(userId, id)
   const resumePositionTicks = watchState?.position_ticks ?? 0
 
   // Check if a request already exists for this item (only for movies/series with a TMDB ID)
   const canRequest = item.tmdb_id !== null && item.type !== 'episode'
   const existingRequest = canRequest
     ? getRequestByTmdb(
-        session.userId,
+        userId,
         item.tmdb_id!,
         item.type === 'movie' ? 'movie' : 'tv'
       )
@@ -62,7 +63,7 @@ export default async function BrowseDetailPage({ params }: Props) {
   // episodes is already sorted season_number ASC, episode_number ASC by the DB query.
   let watchNowHref: string | null = null
   if (item.type === 'series') {
-    const resumeEp = getSeriesResumeEpisode(session.userId, id)
+    const resumeEp = getSeriesResumeEpisode(userId, id)
     const targetEp = resumeEp ?? episodes[0]
     watchNowHref = targetEp ? `/play/${targetEp.id}` : null
   } else if (item.file_path) {

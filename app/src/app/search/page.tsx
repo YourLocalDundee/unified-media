@@ -14,7 +14,7 @@ import type { DiscoverItem } from '../browse/DiscoverResults'
 import { getItemsByTmdbIds } from '@/lib/media-server/library'
 import { getUserRequests } from '@/lib/requests/monitor'
 import type { RequestStatus, RequestType } from '@/lib/requests/types'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 
 export const metadata: Metadata = {
   title: 'Search — unified-frontend',
@@ -37,7 +37,7 @@ export default async function SearchPage({
 }: {
   searchParams: Promise<{ q?: string; page?: string; type?: string }>
 }) {
-  const session = await requireAuth()
+  const session = await getSession()
   const { q, page, type } = await searchParams
   const query = q?.trim() || undefined
   const pageNum = Math.max(1, parseInt(page ?? '1', 10) || 1)
@@ -61,7 +61,7 @@ export default async function SearchPage({
   const libraryMap = tmdbIds.length > 0 ? getItemsByTmdbIds(tmdbIds) : {}
 
   const requestMap: Record<string, { status: RequestStatus; requestType: RequestType }> = {}
-  for (const req of getUserRequests(session.userId)) {
+  for (const req of getUserRequests(session?.userId ?? null)) {
     if (req.status === 'expired') continue
     requestMap[`${req.media_type}-${req.tmdb_id}`] = { status: req.status, requestType: req.request_type }
   }

@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import VideoPlayer from '@/components/media/VideoPlayer'
 import { getNativePlaybackData } from '@/lib/media-server/playback'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -28,12 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function WatchPage({ params }: Props) {
-  const session = await requireAuth()
+  const session = await getSession()
   const { id } = await params
 
   let data
   try {
-    data = await getNativePlaybackData(id, session.userId)
+    data = await getNativePlaybackData(id, session?.userId ?? null)
   } catch {
     notFound()
   }

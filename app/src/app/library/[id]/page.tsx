@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button'
 import MediaCard from '@/components/media/MediaCard'
 import { LibraryItemAdminMenu } from '@/components/media/LibraryItemAdminMenu'
 import { SeasonEpisodeList } from '@/components/media/SeasonEpisodeList'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -25,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LibraryDetailPage({ params }: Props) {
-  const session = await requireAuth()
-  const isAdmin = session.role === 'admin'
+  const session = await getSession()
+  const isAdmin = session?.role === 'admin'
+  const userId = session?.userId ?? null
   const { id } = await params
   const item: MediaItem | undefined = getItemById(id)
   if (!item) notFound()
@@ -41,7 +42,7 @@ export default async function LibraryDetailPage({ params }: Props) {
     ? `https://image.tmdb.org/t/p/w1280${item.backdrop_path}`
     : null
 
-  const watchState = getWatchState(session.userId, id)
+  const watchState = getWatchState(userId, id)
   const resumePositionTicks = watchState?.position_ticks ?? 0
 
   const episodes: MediaItem[] = item.type === 'series' ? getEpisodesForSeries(id) : []
@@ -49,7 +50,7 @@ export default async function LibraryDetailPage({ params }: Props) {
 
   let watchNowHref: string | null = null
   if (item.type === 'series') {
-    const resumeEp = getSeriesResumeEpisode(session.userId, id)
+    const resumeEp = getSeriesResumeEpisode(userId, id)
     const targetEp = resumeEp ?? episodes[0]
     watchNowHref = targetEp ? `/play/${targetEp.id}` : null
   } else if (item.file_path) {

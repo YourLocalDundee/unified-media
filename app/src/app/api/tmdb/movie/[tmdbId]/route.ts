@@ -3,7 +3,6 @@
  * movie details without the API key ever reaching the browser.
  */
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,7 +24,6 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ tmdbId: string }> }
 ) {
-  await requireAuth()
   try {
     const { tmdbId } = await params
     const id = parseInt(tmdbId, 10)

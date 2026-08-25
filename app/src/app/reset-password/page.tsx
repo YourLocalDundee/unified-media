@@ -84,9 +84,9 @@ function ResetForm() {
           <p className="font-medium text-foreground">Password reset successfully</p>
           <p className="text-xs text-muted-foreground mt-1">All other sessions have been signed out.</p>
         </div>
-        <button onClick={() => router.push('/login')}
+        <button onClick={() => router.push('/')}
           className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
-          Sign in with new password
+          Continue to sign in
         </button>
       </div>
     )

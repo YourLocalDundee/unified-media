@@ -26,7 +26,8 @@ const NAV = [
 ]
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  // Server-side admin gate — throws a redirect to /login if session is missing or non-admin.
+  // Server-side admin gate — redirects home if session is missing or non-admin (sign-in
+  // happens via the corner "Log In" widget in the header, not a dedicated page).
   // This is the security boundary; do not rely on client-side role checks alone.
   await requireAdmin()
 

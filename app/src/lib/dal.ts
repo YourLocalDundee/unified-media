@@ -142,7 +142,9 @@ export async function getSession(): Promise<SessionData | null> {
 // never calls requireAuth(), so this redirect cannot loop.
 export async function requireAuth(): Promise<SessionData> {
   const session = await getSession()
-  if (!session) redirect('/login')
+  // Browsing is public; there's no /login page to bounce to anymore. Send
+  // these (account-only) pages home, where the corner "Log In" widget lives.
+  if (!session) redirect('/')
   if (session.forcePwChange) redirect('/change-password')
   return session
 }
@@ -189,7 +191,7 @@ export async function deleteSession(sessionId: string): Promise<void> {
 }
 
 // logEvent is fire-and-forget — audit failures must never surface to the user.
-// Geo lookup (ip-api.com) is skipped when no IP is supplied, e.g. for system events.
+// Geo lookup (local MMDB, see geo.ts) is skipped when no IP is supplied, e.g. for system events.
 export async function logEvent(
   eventType: string,
   details: Record<string, unknown>,

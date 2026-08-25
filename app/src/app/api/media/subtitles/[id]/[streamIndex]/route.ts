@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/dal'
 import { getItemById } from '@/lib/media-server/library'
 import { getDb } from '@/lib/db/index'
 import { readFile } from 'fs/promises'
@@ -17,7 +16,6 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string; streamIndex: string }> }
 ) {
-  await requireAuth()
   const { id, streamIndex } = await params
 
   const item = getItemById(id)

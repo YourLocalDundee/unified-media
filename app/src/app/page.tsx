@@ -14,7 +14,7 @@ import { getTorrentStateLabel, getTorrentStateColor } from '@/lib/qbittorrent/ty
 import { formatBytes, formatDate } from '@/lib/utils'
 import { Badge } from '@/components/ui/Badge'
 import { JoinPartyButton } from '@/components/party/JoinPartyButton'
-import { requireAuth } from '@/lib/dal'
+import { getSession } from '@/lib/dal'
 import type { MediaItem, WatchState } from '@/lib/media-server/types'
 import type { NativeRequestWithUser } from '@/lib/requests/types'
 import type { Torrent } from '@/lib/qbittorrent/types'
@@ -26,8 +26,8 @@ import type { ContinueItem, RecentItem } from './HomeCarousels'
 // ---------------------------------------------------------------------------
 
 export default async function HomePage() {
-  const session = await requireAuth()
-  const isAdmin = session.role === 'admin'
+  const session = await getSession()
+  const isAdmin = session?.role === 'admin'
   return (
     <div className="space-y-10">
       <div className="flex items-center justify-end">
@@ -117,10 +117,11 @@ function resolveCardImage(item: MediaItem, series?: MediaItem): string | undefin
 // ---------------------------------------------------------------------------
 
 async function ContinueWatchingSection() {
-  // requireAuth is called again here (not just in HomePage) because server component
-  // async functions each need their own auth check — they may render independently.
-  const session = await requireAuth()
-  const userId = session.userId
+  // getSession is called again here (not just in HomePage) because server component
+  // async functions each need their own read — they may render independently. Anonymous
+  // visitors have no watch history, so the section just renders its empty state below.
+  const session = await getSession()
+  const userId = session?.userId ?? null
   let items: ContinueItem[] = []
 
   try {

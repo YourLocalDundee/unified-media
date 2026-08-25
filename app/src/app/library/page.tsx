@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getItemsByType, getCountByType, getAvailableFilters } from '@/lib/media-server/library'
-import { requireAuth } from '@/lib/dal'
 import { LibraryViewLayout } from './LibraryViewLayout'
 
 export const metadata: Metadata = {
@@ -197,7 +196,6 @@ function TypeTabs({ active, sort, count, view }: { active: string; sort: SortKey
 // ---------------------------------------------------------------------------
 
 export default async function LibraryPage({ searchParams }: LibraryPageProps) {
-  await requireAuth()
   const params = await searchParams
 
   const itemType = ['all', 'movies', 'shows'].includes(params.type ?? '') ? (params.type ?? 'all') : 'all'

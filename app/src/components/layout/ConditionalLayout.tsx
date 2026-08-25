@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { AppLayout } from './AppLayout'
 
 // Pages whose routes start with any of these prefixes should not show the app chrome.
-const AUTH_PATHS = ['/login', '/register', '/forgot', '/change-password']
+const AUTH_PATHS = ['/register', '/forgot', '/change-password']
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
