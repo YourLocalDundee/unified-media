@@ -178,6 +178,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   redirects to `/play/{mediaId}?party={joinCode}`. Logged-in visitors following the link skip the
   form and are redirected straight to `/play`. Unauthenticated visitors following an old-style
   `/play/{id}?party={code}` URL are intercepted in the proxy and sent to `/join?code={code}`.
+- **Inline "Log In" widget in the header.** Replaces the dedicated login page as the sign-in entry
+  point: when signed out, the header's account-menu corner shows a "Log In" button that opens a
+  popover with the same username/password form, `POST /api/auth/login`, and
+  `AuthContext.refresh()` — no page navigation. See
+  `docs/complete/public-browsing-corner-login-session-2026-08-25.md`.
 
 ### Fixed
 - **One grab per item, part 1: the double dispatch.** Hit for real 2026-08-16 — `POST
@@ -323,6 +328,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   the `LEGACY_MEDIA_*` vars from `.env.local` / `.env.local.example`. `the legacy media-server SDK` was already absent
   from `package.json` (no-op). A standalone the old media server still runs separately for direct TV use and is
   out of scope.
+- **`src/app/login/page.tsx` and its only dependency, `src/lib/safe-redirect.ts`** (the `?from=`
+  open-redirect guard). Superseded by the header's inline "Log In" widget — see Added, above.
 
 ### Changed
 - **Default quality profile is now `2` ("1080p"), not `1` ("Any")** — new `DEFAULT_QUALITY_PROFILE_ID`
@@ -380,6 +387,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `docs/incomplete/FEATURE-IDEAS.md`.
 
 > Documentation-only reorganization. No source code changed; the build is unaffected.
+- **Browsing and streaming are public; only account-tied actions still require a session.**
+  `proxy.ts` no longer redirects a cookie-less request to `/login`, and `requireAuth()` now
+  redirects to `/` instead (there's no `/login` page left to send it to — see Removed, above).
+  Home, browse, library, search, watch, play and their backing APIs read an optional session via
+  `getSession()`; an anonymous visitor gets the catalog and can stream, just with no
+  personalization (no resume point, no watch state, no request-status badge, no admin controls).
+  Settings, admin, requests, progress/resume writes, party hosting, push, and torrent/subtitle
+  search+grab are unchanged — still hard-gated by `requireAuth()`/`requireAdmin()`. Full detail:
+  `docs/complete/public-browsing-corner-login-session-2026-08-25.md`.
 
 ## [0.10.2] — 2026-06-23
 
