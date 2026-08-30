@@ -40,6 +40,7 @@ automation, and subtitle management — a fully self-contained media stack.
 | Mobile PWA + Web Push notifications | pointer §19 | `docs/features/pwa-notifications.md` |
 | Native phone/TV apps (Capacitor) | pointer §20 | `docs/features/native-apps.md` |
 | Scheduling: cron jobs, timers, background work | pointer §7 | `docs/features/scheduling.md` |
+| Remote access (tailnet, subnet route, host keys) | — | `docs/remote-access.md` |
 
 ---
 
