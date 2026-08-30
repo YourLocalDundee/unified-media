@@ -640,3 +640,8 @@ and CSRF check work completely unmodified for the phone/TV wrappers themselves. 
 `.claude/skills/test-unified-android/SKILL.md` (headless emulator, driven via adb). Full detail,
 including the not-yet-started phases (`/tv` route, Android TV APK, Chromecast's signed-token
 requirement): `docs/features/native-apps.md`.
+
+**Android Auto is a separate track, not one of the six phases** — Android Auto allows only *games* as
+parked apps today, so watching on the car display is unproven until it renders on a real head unit; the
+media (audio) side is supported now and runs from a sideloaded APK. Full plan, gates and fallbacks:
+`docs/incomplete/android-auto-plan.md`.

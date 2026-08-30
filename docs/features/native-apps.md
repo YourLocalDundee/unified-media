@@ -102,9 +102,13 @@ Full detail for each is in the plan file; summarized here only so this doc stays
 | 4 | Android TV / Fire TV / Google TV APK | Not started | Thin once Phase 3 exists — second Capacitor build target + `LEANBACK_LAUNCHER` intent-filter |
 | 5 | Chromecast casting | Not started | New backend: signed per-media-id stream token, manifest segment-URI rewrite (relative URIs don't inherit the parent request's query string), custom Cast receiver, $5 Cast SDK dev registration |
 | 5b | AirPlay (iOS→Apple TV) | Not started | Near-zero cost once Phase 2 ships — native `<video>` AirPlay support is basically free |
+| AA | Android Auto (car display) | Planned, not started | Separate track, not one of the six phases — Android Auto allows only games as parked apps today; video is announced for later in 2026 and needs Android 17+ on the phone. Plan: `docs/incomplete/android-auto-plan.md` |
 
 ## Related docs
 
+- `docs/incomplete/android-auto-plan.md` — Android Auto: a media (audio) app that works today plus the
+  parked-video experiment for watching on the car display. Reuses this Capacitor project via a new
+  `native/android/car/` library module rather than a second app.
 - `.claude/skills/test-unified-android/SKILL.md` — build/boot/drive/teardown workflow for testing
   the Android wrapper.
 - `docs/features/pwa-notifications.md` — the existing installable-PWA path (already shipped,

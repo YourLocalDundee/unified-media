@@ -28,6 +28,16 @@ map, one grab per item — are in `docs/complete/FEATURES.md`, not here.)
   remaining lift (spatial nav + reworking `VideoPlayer.tsx`'s keydown handler); Phase 4 (Android TV
   APK) is thin once Phase 3 exists; Phase 5 (Chromecast) needs a new signed-stream-token backend
   path plus a $5 Cast SDK developer registration.
+- **Android Auto — watch on the car display** (`docs/incomplete/android-auto-plan.md`) — full plan
+  researched 2026-08-29. Splits in two: a media (audio) app for Android Auto, which is supported
+  today and runs from a sideloaded APK; and parked video on the head unit, which Android Auto does
+  not allow yet — "games are the only parked app category supported by Android Auto at this time",
+  with video announced for later in 2026 and requiring Android 17+ on the phone. **Blocked on
+  Phase 0 gates:** the phone's Android version, the car's Android Auto version, whether the car is
+  projection or Google built-in, and a Desktop Head Unit install (needs a GUI and one `sudo apt`).
+  Plus four decisions in that plan's §10, including whether a car bitrate cap gets added to the HLS
+  route.
+
 - **Voice chat in Party Play** — requires WebRTC + a coturn STUN/TURN server; can't be built/verified
   headless. Decide stand-up-coturn vs defer.
 - **Bandwidth quota** — cumulative downloads per session user, shown on the profile page with a soft
