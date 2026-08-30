@@ -382,6 +382,18 @@ violation fails the build). Use the compliant patterns, not `eslint-disable`:
 
 ## 8. Development Workflow
 
+### Commits
+
+**Never put AI attribution in a commit.** No `Co-Authored-By:` trailer naming an assistant or a
+model, no "Generated with" line, no vendor or model name anywhere in the message. Commits here are
+authored by the repo owner; a tool used to write one is not a co-author and does not get a byline.
+This holds for every repo in this project, and for docs as well as code.
+
+The words themselves are fine where they are the subject rather than a signature: `CLAUDE.md` is
+this file's name, `.claude/skills/` is a real directory of working scripts, and `opus` is an audio
+codec that appears all through the media code and the golden fixtures. Strip signatures, not
+vocabulary — a blanket find-and-replace across this project corrupts codec handling.
+
 ### Running locally
 
 ⚠️ **There is no node, npm or npx on the rebuilt server.** Run everything through a container:
