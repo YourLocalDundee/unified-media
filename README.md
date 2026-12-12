@@ -1,0 +1,60 @@
+# Unified Media
+
+A self-hosted media server I built and run on my home server. It lets me browse and play my own movie and TV library in a browser or on an Android phone, with live transcoding, subtitles and watch parties, and it handles requests and the download pipeline behind them. It replaced a stack of separate off-the-shelf apps with one app I wrote myself.
+
+It runs at [minijoe.dev](https://minijoe.dev).
+
+## What it does
+
+- **Browse and play** the library from one place, with continue watching, series, seasons and episodes.
+- **Live transcoding to HLS** with hardware acceleration (VAAPI), so a file plays on whatever device asks for it.
+- **Subtitles** pulled out of the video file and converted to WebVTT, or fetched from OpenSubtitles.
+- **Party play**, where a group watches the same thing in sync over WebSockets.
+- **Requests and automation** that search across indexers, rank releases by quality, and grab, import and upgrade titles on a schedule.
+- **Notifications** as an installable web app (PWA), plus an Android app built with Capacitor.
+- **Its own sign-in** with sessions, CSRF protection and admin pages limited to my home network.
+
+## Built with
+
+| Part | Tools |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS |
+| Data | SQLite through better-sqlite3 |
+| Media | ffmpeg, HLS, VAAPI hardware transcoding |
+| Mobile | Capacitor (Android) |
+| Testing | Vitest |
+| Hosting | Docker and Docker Compose behind a Caddy reverse proxy |
+
+By the numbers, there are about 58,000 lines of TypeScript and TSX across 383 files, with 116 API routes and 45 pages.
+
+## The Rust rewrite
+
+I'm rewriting the server side in Rust in a separate repo, `unified-media-rs`, which is private for now. This TypeScript app keeps running and is the reference for how everything should behave.
+
+So far three Rust services are complete. They build, run in containers, and run against a seeded copy of the real database.
+
+- **um-indexer** searches the same 24 indexers as the TypeScript version, with per-indexer timeouts, circuit breaking and Prometheus metrics.
+- **um-automation** runs all eight background jobs (grab, import, upgrade scan, reaper, availability, import lists, collections and auto-delete).
+- **um-media** handles transcoding, HLS serving and subtitles, and it is built so the path traversal problem found in my security audit of the TypeScript version cannot happen.
+
+The release-name parser and ranker pass all 56,408 captured test cases from the TypeScript version. The API comes next, written against an OpenAPI description of all 118 routes, and then a Leptos web frontend and a Tauri mobile app.
+
+## Repo layout
+
+| Folder | What's in it |
+|---|---|
+| `app/` | The Next.js app, its Dockerfile and its Caddy config |
+| `native/` | The Capacitor Android app |
+| `docs/` | Feature write-ups, audits, plans and session notes |
+| `scripts/` | Helper scripts |
+
+## More docs
+
+- [SETUP.md](SETUP.md) covers how to configure and deploy it.
+- [FEATURE_STATUS.md](FEATURE_STATUS.md) tracks what's built.
+- [CHANGELOG.md](CHANGELOG.md) lists changes over time.
+- [docs/README.md](docs/README.md) is the index for everything in `docs/`.
+
+## Author
+
+Joseph Medeiros, [github.com/YourLocalDundee](https://github.com/YourLocalDundee)
