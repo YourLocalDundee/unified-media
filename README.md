@@ -29,7 +29,7 @@ By the numbers, there are about 58,000 lines of TypeScript and TSX across 383 fi
 
 ## The Rust rewrite
 
-I'm rewriting the whole app in Rust in a separate repo, `unified-media-rs`, which is private for now. The first plan was to swap each piece over and delete the TypeScript as I went. I changed that to a full standalone clone, so this TypeScript app keeps running and serves as the reference for how everything should behave.
+I'm rewriting the whole app in Rust in [unified-media-rs](https://github.com/YourLocalDundee/unified-media-rs), about 72,500 lines of Rust so far. The goal is to replace this TypeScript app completely. Until the Rust version does everything this one does, this app keeps running and serves as the reference for how every route and job should behave.
 
 Where the Rust version stands:
 
