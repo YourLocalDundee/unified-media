@@ -29,15 +29,15 @@ By the numbers, there are about 58,000 lines of TypeScript and TSX across 383 fi
 
 ## The Rust rewrite
 
-I'm rewriting the server side in Rust in a separate repo, `unified-media-rs`, which is private for now. This TypeScript app keeps running and is the reference for how everything should behave.
+I'm rewriting the whole app in Rust in a separate repo, `unified-media-rs`, which is private for now. The first plan was to swap each piece over and delete the TypeScript as I went. I changed that to a full standalone clone, so this TypeScript app keeps running and serves as the reference for how everything should behave.
 
-So far three Rust services are complete. They build, run in containers, and run against a seeded copy of the real database.
+Where the Rust version stands:
 
-- **um-indexer** searches the same 24 indexers as the TypeScript version, with per-indexer timeouts, circuit breaking and Prometheus metrics.
-- **um-automation** runs all eight background jobs (grab, import, upgrade scan, reaper, availability, import lists, collections and auto-delete).
-- **um-media** handles transcoding, HLS serving and subtitles, and it is built so the path traversal problem found in my security audit of the TypeScript version cannot happen.
+- **Done.** The indexer service (the same 24 indexers, with per-indexer timeouts, circuit breaking and Prometheus metrics), the automation service (all eight background jobs), and the media service (transcoding, HLS serving and subtitles, built so the path traversal problem from my security audit of the TypeScript version cannot happen).
+- **Mostly done.** The API service, with sign-in and sessions, the public browsing routes, accounts, watch progress, downloads, watch parties, the full request and grab flow, and the admin pages, each checked against an OpenAPI contract of all 141 operations.
+- **Still to come.** The rest of the API (media scan, subtitles and the deep health check), Web Push, a Leptos web frontend and Tauri mobile apps.
 
-The release-name parser and ranker pass all 56,408 captured test cases from the TypeScript version. The API comes next, written against an OpenAPI description of all 118 routes, and then a Leptos web frontend and a Tauri mobile app.
+1,083 tests pass, plus a corpus of 56,408 release-name parsing and ranking cases captured from the TypeScript version.
 
 ## Repo layout
 
